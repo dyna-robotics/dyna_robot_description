@@ -105,8 +105,9 @@ interpreting loads quantitatively.
 
 The DVT1 transmission estimate assumes 1.6 motor-output radians per 44 mm
 of travel of one finger (36.36 rad/m). Hardware stroke calibration remains open.
-Multiplying the motor MIT gains (15 and 0.5) by the squared ratio gives the
-slide gains. The 7.5 N·m rated torque gives a 273 N actuator cap, equivalent
+Multiplying the motor MIT gains (15 and 0.5) by the squared ratio gives 19,835 N/m stiffness and a reference damping of 661 N·s/m.
+The sim uses 570 N·s/m servo damping. In MuJoCo, 24 mm opening and closing
+steps stayed monotonic at 2 ms and 1/240 s with this setting. The 7.5 N·m rated torque gives a 273 N actuator cap, equivalent
 to about 136 N per pad for an ideal symmetric static grip.
 
 Both slides share one drive. Each receives half the reflected PA43-10-25
