@@ -100,16 +100,20 @@ to the nail visual.
 Green elastomer geoms use a compliant-contact approximation with provisional
 sliding friction 1.5; metal nails retain a separate, firmer contact law. This
 is not a deforming rubber mesh. Both standalone and Taku models use elliptic
-friction cones and `impratio=10` to reduce slow numerical slip. Geometry and
-mass/inertia are unchanged. Contact values need hardware calibration before
+friction cones and `impratio=10` to reduce slow numerical slip. Contact values need hardware calibration before
 interpreting loads quantitatively.
 
-The finger servo uses the hardware motor's values mapped through the
-transmission: 1.6 motor rad per 44 mm finger stroke, or 36.4 rad/m. `kp` and
-`kv` are the motor MIT gains (15 N·m/rad, 0.5 N·m·s/rad) times 36.4².
-`forcerange` is the motor's 7.5 N·m rated torque times 36.4 (±273 N). The two
-fingers share the drive, so each pad gets half: about 136 N. Drive friction and
-efficiency losses are not modelled.
+The DVT1 transmission estimate assumes 1.6 motor-output radians per 44 mm
+of travel of one finger (36.36 rad/m). Hardware stroke calibration remains open.
+Multiplying the motor MIT gains (15 and 0.5) by the squared ratio gives the
+slide gains. The 7.5 N·m rated torque gives a 273 N actuator cap, equivalent
+to about 136 N per pad for an ideal symmetric static grip.
+
+Both slides share one drive. Each receives half the reflected PA43-10-25
+output-side inertia, viscous damping, and Coulomb friction. The inputs are
+0.0068 kg·m², 0.1543 N·m·s/rad, and 0.35 N·m. Inertia and damping scale
+with the squared transmission ratio and Coulomb friction scales linearly.
+This gives 4.496 kg armature, 102 N·s/m damping, and 6.36 N friction per slide.
 
 See [validation results and changes](validation/VALIDATION_2026-11-26.md) and
 [reproduction instructions](validation/README.md).
