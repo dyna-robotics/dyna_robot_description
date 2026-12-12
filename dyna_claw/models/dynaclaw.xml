@@ -21,8 +21,10 @@
         </default>
       </default>
       <default class="dynaclaw_finger_joint">
-        <joint type="slide" armature="0.01358" frictionloss="0.2878" damping="0.01758" axis="0 1 0" />
-        <position forcerange="-15 15" kp="400" kv="20" user="0.044" />
+        <joint type="slide" armature="5.040" frictionloss="6.7375" damping="182" axis="0 1 0" />
+        <!-- Fixed ratio: 38.5 rad/m, rounded down from the minimum CAD ratio.
+             The tuned split uses 504 N·s/m at the servo and 182 N·s/m at each slide. -->
+        <position forcerange="-288.75 288.75" kp="22233.75" kv="504" user="0.044" />
         <default class="dynaclaw_finger_joint_active">
           <joint range="-0.0055 0.0345" />
         </default>
