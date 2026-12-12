@@ -100,9 +100,16 @@ to the nail visual.
 Green elastomer geoms use a compliant-contact approximation with provisional
 sliding friction 1.5; metal nails retain a separate, firmer contact law. This
 is not a deforming rubber mesh. Both standalone and Taku models use elliptic
-friction cones and `impratio=10` to reduce slow numerical slip. Geometry,
-mass/inertia, actuator gains and force limits are unchanged. Contact values
-need hardware calibration before interpreting loads quantitatively.
+friction cones and `impratio=10` to reduce slow numerical slip. Geometry and
+mass/inertia are unchanged. Contact values need hardware calibration before
+interpreting loads quantitatively.
+
+The finger servo uses the hardware motor's values mapped through the
+transmission: 1.6 motor rad per 44 mm finger stroke, or 36.4 rad/m. `kp` and
+`kv` are the motor MIT gains (15 N·m/rad, 0.5 N·m·s/rad) times 36.4².
+`forcerange` is the motor's 6 N·m rated torque times 36.4 (±218 N). The two
+fingers share the drive, so each pad gets half: about 109 N. Drive friction and
+efficiency losses are not modelled.
 
 See [validation results and changes](validation/VALIDATION_2026-11-26.md) and
 [reproduction instructions](validation/README.md).
