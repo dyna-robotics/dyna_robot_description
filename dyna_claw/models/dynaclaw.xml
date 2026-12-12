@@ -21,10 +21,10 @@
         </default>
       </default>
       <default class="dynaclaw_finger_joint">
-        <joint type="slide" armature="4.496" frictionloss="6.36" damping="102" axis="0 1 0" />
+        <joint type="slide" armature="4.496" frictionloss="6.36" damping="162" axis="0 1 0" />
         <!-- kp and force cap use the assumed 36.36 rad/m transmission.
-             Servo damping is tuned below the reflected hardware gain (661 N·s/m). -->
-        <position forcerange="-273 273" kp="19835" kv="570" user="0.044" />
+             The tuned split uses 450 N·s/m at the servo and 162 N·s/m at each slide. -->
+        <position forcerange="-273 273" kp="19835" kv="450" user="0.044" />
         <default class="dynaclaw_finger_joint_active">
           <joint range="-0.0055 0.0345" />
         </default>

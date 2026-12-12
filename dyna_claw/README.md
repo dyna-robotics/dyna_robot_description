@@ -106,15 +106,18 @@ interpreting loads quantitatively.
 The DVT1 transmission estimate assumes 1.6 motor-output radians per 44 mm
 of travel of one finger (36.36 rad/m). Hardware stroke calibration remains open.
 Multiplying the motor MIT gains (15 and 0.5) by the squared ratio gives 19,835 N/m stiffness and a reference damping of 661 N·s/m.
-The sim uses 570 N·s/m servo damping. In MuJoCo, 24 mm opening and closing
+The sim uses 450 N·s/m servo damping. In MuJoCo, 24 mm opening and closing
 steps stayed monotonic at 2 ms and 1/240 s with this setting. The 7.5 N·m rated torque gives a 273 N actuator cap, equivalent
 to about 136 N per pad for an ideal symmetric static grip.
 
-Both slides share one drive. Each receives half the reflected PA43-10-25
+Both slides share one drive. The per-slide reference values are half the reflected PA43-10-25
 output-side inertia, viscous damping, and Coulomb friction. The inputs are
 0.0068 kg·m², 0.1543 N·m·s/rad, and 0.35 N·m. Inertia and damping scale
 with the squared transmission ratio and Coulomb friction scales linearly.
-This gives 4.496 kg armature, 102 N·s/m damping, and 6.36 N friction per slide.
+The model uses the resulting 4.496 kg armature and 6.36 N Coulomb friction per slide.
+Viscous damping is tuned to 162 N·s/m per slide, 60 above the motor-derived
+reference of 102. Together with the servo this gives 774 N·s/m during symmetric
+motion below actuator saturation. Passive damping also acts during saturation.
 
 See [validation results and changes](validation/VALIDATION_2026-11-26.md) and
 [reproduction instructions](validation/README.md).
