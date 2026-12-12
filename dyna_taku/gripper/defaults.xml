@@ -15,7 +15,7 @@
     </default>
     <default class="dynaclaw_finger_joint">
       <joint type="slide" armature="0.01358" frictionloss="0.2878" damping="0.01758" axis="0 1 0" />
-      <position forcerange="-218 218" kp="19835" kv="661" user="0.044" />
+      <position forcerange="-273 273" kp="19835" kv="661" user="0.044" />
       <default class="dynaclaw_finger_joint_active">
         <joint range="-0.0055 0.0345" />
       </default>

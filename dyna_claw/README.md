@@ -107,8 +107,8 @@ interpreting loads quantitatively.
 The finger servo uses the hardware motor's values mapped through the
 transmission: 1.6 motor rad per 44 mm finger stroke, or 36.4 rad/m. `kp` and
 `kv` are the motor MIT gains (15 N·m/rad, 0.5 N·m·s/rad) times 36.4².
-`forcerange` is the motor's 6 N·m rated torque times 36.4 (±218 N). The two
-fingers share the drive, so each pad gets half: about 109 N. Drive friction and
+`forcerange` is the motor's 7.5 N·m rated torque times 36.4 (±273 N). The two
+fingers share the drive, so each pad gets half: about 136 N. Drive friction and
 efficiency losses are not modelled.
 
 See [validation results and changes](validation/VALIDATION_2026-11-26.md) and
