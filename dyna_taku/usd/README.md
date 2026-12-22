@@ -36,6 +36,13 @@ start the timeline: that would introduce a second stepping clock. The default
 0.5 ms timestep is recommended for close-contact comparisons; the source asset
 retains the MJCF's 1 ms timestep. The script does not save changes to the USD.
 
+## December gripper refresh
+
+The regenerated USD uses the 288.75 N actuator cap and updated gains and slide
+dynamics from MJCF revision `51d6bf8`. See the [current comparison](validation/README.md)
+for the cylinder penetration and wrist tracking limits. The November plots and
+video predate this change.
+
 ## What is aligned
 
 The runtime uses native MuJoCo contacts, MultiCCD, `implicitfast`, the elliptic

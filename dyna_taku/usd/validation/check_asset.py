@@ -14,6 +14,38 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT.parent
 
 
+def check_gripper_drives(source, converted):
+    """Compare compiled parameters by name, independent of USD hierarchy/order."""
+
+    def index(elements, name):
+        matches = [i for i, item in enumerate(elements) if item.name.split("/")[-1] == name]
+        assert len(matches) == 1, (name, matches)
+        return matches[0]
+
+    for side in ("left", "right"):
+        name = f"{side}_gripper_joint"
+        act = index(map(converted.actuator, range(converted.nu)), name)
+        ref = source.actuator(name).id
+        for field in ("gainprm", "biasprm", "forcerange", "forcelimited"):
+            np.testing.assert_allclose(
+                getattr(converted, f"actuator_{field}")[act],
+                getattr(source, f"actuator_{field}")[ref],
+                rtol=1e-6,
+                err_msg=f"{name} {field}",
+            )
+        for finger in ("front", "rear"):
+            name = f"{side}_gripper_{finger}_joint"
+            joint = index(map(converted.joint, range(converted.njnt)), name)
+            ref = source.joint(name).dofadr[0]
+            for field in ("armature", "damping", "frictionloss"):
+                np.testing.assert_allclose(
+                    getattr(converted, f"dof_{field}")[converted.jnt_dofadr[joint]],
+                    getattr(source, f"dof_{field}")[ref],
+                    rtol=1e-6,
+                    err_msg=f"{name} {field}",
+                )
+
+
 def main():
     stage = Usd.Stage.Open(str(ROOT / "taku.usda"))
     assert stage and stage.GetDefaultPrim()
@@ -26,6 +58,7 @@ def main():
         for name in ["nq", "nv", "nu", "neq", "nbody", "ngeom", "nexclude"]
     }
     assert all(a == b for a, b in counts.values()), counts
+    check_gripper_drives(model, converted)
     colors = []
     for prim in stage.Traverse():
         if prim.GetTypeName() != "Material" or "/Materials/" not in str(prim.GetPath()):

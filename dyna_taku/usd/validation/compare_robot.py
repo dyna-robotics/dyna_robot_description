@@ -176,7 +176,14 @@ for key in ["max_body_position_difference_vs_cpu_mm", "max_body_position_differe
 (r / "isaac62_results/robot_motion.json").write_text(json.dumps(result, indent=2))
 np.savetxt(r / "isaac62_results/robot_motion.csv", arr, delimiter=",")
 print("RESULT", result, flush=True)
-app.close()
-assert result["finite"] and result["warnings_cpu"] == 0
-assert max(result["max_body_position_difference_vs_cpu_mm"]) < 0.1
-assert max(result["max_body_position_difference_vs_warp_mm"]) < 0.1
+# Kit fast shutdown can terminate Python inside close().
+passed = (
+    result["finite"] and result["warnings_cpu"] == 0
+    and max(result["max_body_position_difference_vs_cpu_mm"]) < 0.1
+    and max(result["max_body_position_difference_vs_warp_mm"]) < 0.1
+)
+if not passed:
+    print("robot screening failed. Inspect the saved metrics.", flush=True)
+app.close(exit_code=int(not passed))
+if not passed:
+    raise SystemExit(1)

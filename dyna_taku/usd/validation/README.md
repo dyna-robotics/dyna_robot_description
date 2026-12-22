@@ -1,5 +1,48 @@
 # MuJoCo / Isaac Newton validation
 
+## Gripper physics refresh · 2026-12-22
+
+Rebuilt `layers/Payload/Physics.usda` from MJCF `51d6bf8`. The compiled asset
+audit now checks both gripper actuators and all four slides. The shared force
+cap is ±288.75 N per actuator. Both formats use the rear slide as the drive.
+No contact properties or test thresholds changed.
+
+Isaac Sim 6.2 / Newton 1.6.1 on GPU 1 vs MuJoCo CPU and Warp 3.12.0, using
+the commands and six standalone cases described below. All 12 lifts, holds
+and releases succeeded. **10/12 passed the full screen.** The cylinder exceeded
+the 0.5 mm sampled penetration threshold at both step sizes.
+
+| Case | Step (ms) | Lift (mm) | Sampled penetration (mm) | Pre-release error vs CPU (mm) | vs Warp (mm) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| box_center | 1 | 77.931 | 0.3619 | 0.0698 | 0.00006 |
+| cylinder_center | 1 | 77.952 | 0.5175 | 0.0696 | 0.00707 |
+| thin_plate | 1 | 77.906 | 0.2317 | 0.0698 | 0.00003 |
+| box_offset | 1 | 77.955 | 0.3617 | 0.0698 | 0.00006 |
+| box_tilt | 1 | 77.953 | 0.4787 | 0.0698 | 0.00297 |
+| tip_edge | 1 | 79.809 | 0.3620 | 0.0698 | 0.00003 |
+| box_center | 0.5 | 77.950 | 0.3619 | 0.0348 | 0.00042 |
+| cylinder_center | 0.5 | 77.971 | 0.5173 | 0.0503 | 0.00278 |
+| thin_plate | 0.5 | 77.905 | 0.2317 | 0.0348 | 0.00003 |
+| box_offset | 0.5 | 77.863 | 0.3625 | 0.0348 | 0.00018 |
+| box_tilt | 0.5 | 78.013 | 0.4772 | 0.0348 | 0.00338 |
+| tip_edge | 0.5 | 79.813 | 0.3620 | 0.0349 | 0.00003 |
+
+Two-second whole-robot motion from home, maximum tracked body position differences:
+
+- 0.5 ms step: 1.82247 mm vs CPU, 2.67479 mm vs Warp.
+- 0.5 ms step: 0.00502 mm vs CPU, 0.69130 mm vs Warp.
+- 0.25 ms step: 0.66075 mm vs CPU, 0.56985 mm vs Warp.
+
+Both 0.5 ms runs exceeded the 0.1 mm threshold against Warp at the right wrist.
+The repeated runs varied, so a smaller step is not a guaranteed fix. These results
+confirm the parameter update, but do not establish trajectory equivalence.
+The comparison scripts now report failed thresholds before Kit shuts down.
+
+## Historical validation · 2026-11-27
+
+The following metrics, plots, video and files in `results/` describe the
+previous 15 N drive. Use the refresh results above for the updated gripper.
+
 Validated on 2026-11-27 against source commit
 `ccd4f132fcbd740433713bb23b12f3023acf5615`.
 
