@@ -334,12 +334,17 @@ for case, dt in [(c, h) for h in args.timesteps for c in args.cases]:
     results.append(result)
     (out / "contact_results.json").write_text(json.dumps(results, indent=2))
     print("RESULT", result, flush=True)
-app.close()
-assert all(
+# Kit fast shutdown can terminate Python inside close().
+passed = all(
     x["finite"]
     and x["retained_and_released"]
     and x["sampled_max_penetration_mm"] < 0.5
     and x["max_before_release_vs_cpu_mm"] < 1
     and x["max_before_release_vs_warp_mm"] < 1
     for x in results
-), "Grasp screening failed; inspect contact_results.json"
+)
+if not passed:
+    print("grasps screening failed. Inspect the saved metrics.", flush=True)
+app.close(exit_code=int(not passed))
+if not passed:
+    raise SystemExit(1)

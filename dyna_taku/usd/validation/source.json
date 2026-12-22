@@ -2,5 +2,10 @@
   "repository": "https://github.com/dyna-robotics/dyna_robot_description",
   "source_commit": "ccd4f132fcbd740433713bb23b12f3023acf5615",
   "converter": "mujoco-usd-converter==0.10.0",
-  "date": "2026-11-27"
+  "date": "2026-11-27",
+  "physics_refresh": {
+    "source_commit": "51d6bf87418fe8421cbbf97915b9be3bd775f86c",
+    "date": "2026-12-22",
+    "layer": "layers/Payload/Physics.usda"
+  }
 }

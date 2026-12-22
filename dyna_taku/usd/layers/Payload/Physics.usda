@@ -379,11 +379,11 @@ def Xform "tn__dynaTakuscene_nD9" (
 
         def MjcActuator "left_gripper_joint"
         {
-            uniform double[] mjc:biasPrm = [0, -400, -20, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -22233.75, -504, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 15
-            uniform double mjc:forceRange:min = -15
-            uniform double[] mjc:gainPrm = [400, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double mjc:forceRange:max = 288.75
+            uniform double mjc:forceRange:min = -288.75
+            uniform double[] mjc:gainPrm = [22233.75, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             rel mjc:target = </tn__dynaTakuscene_nD9/Geometry/agv_base_link/folding_lower_joint_link/folding_to_waist_link/torso_waist_pitch_link/torso_body_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_yaw_link/left_wrist_pitch_link/left_wrist_roll_link/left_gripper_rear_link/left_gripper_rear_joint>
         }
 
@@ -459,11 +459,11 @@ def Xform "tn__dynaTakuscene_nD9" (
 
         def MjcActuator "right_gripper_joint"
         {
-            uniform double[] mjc:biasPrm = [0, -400, -20, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -22233.75, -504, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 15
-            uniform double mjc:forceRange:min = -15
-            uniform double[] mjc:gainPrm = [400, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double mjc:forceRange:max = 288.75
+            uniform double mjc:forceRange:min = -288.75
+            uniform double[] mjc:gainPrm = [22233.75, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             rel mjc:target = </tn__dynaTakuscene_nD9/Geometry/agv_base_link/folding_lower_joint_link/folding_to_waist_link/torso_waist_pitch_link/torso_body_link/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_link/right_wrist_yaw_link/right_wrist_pitch_link/right_wrist_roll_link/right_gripper_rear_link/right_gripper_rear_joint>
         }
     }
@@ -1657,9 +1657,9 @@ def Xform "tn__dynaTakuscene_nD9" (
                                                                 prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI", "NewtonMimicAPI", "MjcEqualityJointAPI"]
                                                             )
                                                             {
-                                                                float newton:armature = 0.01358
-                                                                float newton:damping = 0.01758
-                                                                float newton:friction = 0.2878
+                                                                float newton:armature = 5.04
+                                                                float newton:damping = 182
+                                                                float newton:friction = 6.7375
                                                                 float newton:mimicCoef1 = -1
                                                                 rel newton:mimicJoint = </tn__dynaTakuscene_nD9/Geometry/agv_base_link/folding_lower_joint_link/folding_to_waist_link/torso_waist_pitch_link/torso_body_link/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_link/right_wrist_yaw_link/right_wrist_pitch_link/right_wrist_roll_link/right_gripper_rear_link/right_gripper_rear_joint>
                                                                 uniform token physics:axis = "Y"
@@ -1864,9 +1864,9 @@ def Xform "tn__dynaTakuscene_nD9" (
                                                                 prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
                                                             )
                                                             {
-                                                                float newton:armature = 0.01358
-                                                                float newton:damping = 0.01758
-                                                                float newton:friction = 0.2878
+                                                                float newton:armature = 5.04
+                                                                float newton:damping = 182
+                                                                float newton:friction = 6.7375
                                                                 uniform token physics:axis = "Y"
                                                                 rel physics:body0 = </tn__dynaTakuscene_nD9/Geometry/agv_base_link/folding_lower_joint_link/folding_to_waist_link/torso_waist_pitch_link/torso_body_link/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_link/right_wrist_yaw_link/right_wrist_pitch_link/right_wrist_roll_link>
                                                                 rel physics:body1 = </tn__dynaTakuscene_nD9/Geometry/agv_base_link/folding_lower_joint_link/folding_to_waist_link/torso_waist_pitch_link/torso_body_link/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_link/right_wrist_yaw_link/right_wrist_pitch_link/right_wrist_roll_link/right_gripper_rear_link>
@@ -2425,9 +2425,9 @@ def Xform "tn__dynaTakuscene_nD9" (
                                                                 prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI", "NewtonMimicAPI", "MjcEqualityJointAPI"]
                                                             )
                                                             {
-                                                                float newton:armature = 0.01358
-                                                                float newton:damping = 0.01758
-                                                                float newton:friction = 0.2878
+                                                                float newton:armature = 5.04
+                                                                float newton:damping = 182
+                                                                float newton:friction = 6.7375
                                                                 float newton:mimicCoef1 = -1
                                                                 rel newton:mimicJoint = </tn__dynaTakuscene_nD9/Geometry/agv_base_link/folding_lower_joint_link/folding_to_waist_link/torso_waist_pitch_link/torso_body_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_yaw_link/left_wrist_pitch_link/left_wrist_roll_link/left_gripper_rear_link/left_gripper_rear_joint>
                                                                 uniform token physics:axis = "Y"
@@ -2632,9 +2632,9 @@ def Xform "tn__dynaTakuscene_nD9" (
                                                                 prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
                                                             )
                                                             {
-                                                                float newton:armature = 0.01358
-                                                                float newton:damping = 0.01758
-                                                                float newton:friction = 0.2878
+                                                                float newton:armature = 5.04
+                                                                float newton:damping = 182
+                                                                float newton:friction = 6.7375
                                                                 uniform token physics:axis = "Y"
                                                                 rel physics:body0 = </tn__dynaTakuscene_nD9/Geometry/agv_base_link/folding_lower_joint_link/folding_to_waist_link/torso_waist_pitch_link/torso_body_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_yaw_link/left_wrist_pitch_link/left_wrist_roll_link>
                                                                 rel physics:body1 = </tn__dynaTakuscene_nD9/Geometry/agv_base_link/folding_lower_joint_link/folding_to_waist_link/torso_waist_pitch_link/torso_body_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_yaw_link/left_wrist_pitch_link/left_wrist_roll_link/left_gripper_rear_link>
