@@ -101,9 +101,14 @@ native = ns.solver.mj_model
 indices = ns.solver.mjc_actuator_to_newton_idx.numpy()
 qindices = ns.solver.mjc_actuator_to_newton_target_q_idx.numpy()
 actmap = []
+# USD still drives the rear slide, while MJCF uses a split tendon.
+targets = [
+    m.actuator(j).name.replace("_gripper_joint", "_gripper_rear_joint")
+    for j in range(m.nu)
+]
 for i in range(native.nu):
-    name = native.joint(native.actuator_trnid[i, 0]).name
-    j = next(j for j in range(m.nu) if name.endswith(m.joint(m.actuator_trnid[j, 0]).name))
+    joint = native.joint(native.actuator_trnid[i, 0]).name
+    j = next(j for j, target in enumerate(targets) if joint.endswith(target))
     actmap.append(j)
 body_names = ["agv_base_link", "torso_body_link", "left_wrist_roll_link", "right_wrist_roll_link"]
 bodyids = [

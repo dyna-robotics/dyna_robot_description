@@ -1,0 +1,11 @@
+<mujocoinclude>
+  <!-- Generated from dyna_claw/models/dynaclaw.xml; run dyna_claw/generate_taku_includes.py after edits. -->
+  <fixed name="left_gripper_split">
+    <joint joint="left_gripper_rear_joint" coef="0.5" />
+    <joint joint="left_gripper_front_joint" coef="-0.5" />
+  </fixed>
+  <fixed name="right_gripper_split">
+    <joint joint="right_gripper_rear_joint" coef="0.5" />
+    <joint joint="right_gripper_front_joint" coef="-0.5" />
+  </fixed>
+</mujocoinclude>

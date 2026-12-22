@@ -15,4 +15,5 @@ def test_thin_plate_lifts_without_deep_penetration(tmp_path: Path) -> None:
 def test_cylinder_hold_drift_is_bounded(tmp_path: Path) -> None:
     result = run(dict(name="cylinder_center", shape="cylinder"), 0.001, tmp_path)
     assert result["finite"] and result["warnings"] == 0
+    assert result["hold_sync_error_mm"] < 0.001
     assert result["lifted"] and result["stable_hold_2mm"] and result["released"]

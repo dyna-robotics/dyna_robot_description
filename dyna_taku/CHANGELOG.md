@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026-12-22]
+
+- Split MuJoCo gripper force symmetrically between the two fingers.
+
 ## [2026-11-27]
 
 - Add Taku USD for Isaac Newton / MuJoCo Warp, with rendering and dynamics validation.

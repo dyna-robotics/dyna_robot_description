@@ -101,8 +101,14 @@
   <equality>
     <joint joint1="gripper_front_joint" joint2="gripper_rear_joint" polycoef="0 -1 0 0 0" />
   </equality>
+  <tendon>
+    <fixed name="gripper_split">
+      <joint joint="gripper_rear_joint" coef="0.5" />
+      <joint joint="gripper_front_joint" coef="-0.5" />
+    </fixed>
+  </tendon>
   <actuator>
-    <position class="dynaclaw_finger_joint_active" name="gripper_joint" joint="gripper_rear_joint" />
+    <position class="dynaclaw_finger_joint_active" name="gripper_joint" tendon="gripper_split" />
   </actuator>
   <keyframe>
     <key name="home" qpos="0 0" ctrl="0" />

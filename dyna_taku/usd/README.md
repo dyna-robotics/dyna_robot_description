@@ -2,9 +2,10 @@
 
 ![Taku rendered in Isaac Sim](preview.png)
 
-USD conversion of the adjacent Taku MJCF, with the same visual meshes, color
-partitions, chest texture, joints, inertials, actuators and collision geometry.
-This is an additional format; the existing MuJoCo model is unchanged.
+The USD asset retains the rear-slide gripper drive from the original conversion.
+The current MuJoCo XML uses a symmetric split tendon. The scripts map the same
+opening commands to both formats. Published USD validation results predate the
+split tendon and do not establish dynamics parity with the current MJCF.
 
 **Use Isaac Sim 6.2 with the Newton backend and its MuJoCo Warp solver.**
 That is the tested configuration. PhysX is not validated for this asset and does

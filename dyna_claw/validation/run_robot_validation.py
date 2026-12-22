@@ -143,12 +143,13 @@ def run(side, dt, out, assets, render, compensate=False):
     data = mj.MjData(model)
     for name, value in home.items():
         data.qpos[model.joint(name).qposadr[0]] = value
-    control = {}
-    for i in range(model.nu):
-        joint = model.actuator_trnid[i, 0]
-        name = model.joint(joint).name
-        control[i] = home.get(name, 0)
-    data.ctrl[:] = list(control.values())
+    # At symmetric opening the tendon length equals the rear slide position.
+    targets = [
+        model.actuator(i).name.replace("_gripper_joint", "_gripper_rear_joint")
+        for i in range(model.nu)
+    ]
+    control = [home.get(name, 0) for name in targets]
+    data.ctrl[:] = control
     mj.mj_forward(model, data)
     keys = ET.SubElement(root, "keyframe")
     ET.SubElement(
@@ -183,8 +184,7 @@ def run(side, dt, out, assets, render, compensate=False):
     contact_log = []
     for step in range(round(5 / dt)):
         t = data.time
-        for i in range(model.nu):
-            name = model.joint(model.actuator_trnid[i, 0]).name
+        for i, name in enumerate(targets):
             data.ctrl[i] = control[i] + (
                 liftpose.get(name, control[i]) - control[i]
             ) * smooth((t - 1.7) / 0.8)
@@ -194,10 +194,9 @@ def run(side, dt, out, assets, render, compensate=False):
             else -0.0055 + 0.04 * smooth((t - 4) / 0.5)
         )
         if compensate:
-            for i in range(model.nu):
-                joint = model.actuator_trnid[i, 0]
-                name = model.joint(joint).name
+            for i, name in enumerate(targets):
                 if "agv_" not in name and "gripper" not in name:
+                    joint = model.joint(name).id
                     data.ctrl[i] += (
                         data.qfrc_bias[model.jnt_dofadr[joint]]
                         / model.actuator_gainprm[i, 0]
