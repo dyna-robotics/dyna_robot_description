@@ -103,6 +103,11 @@ is not a deforming rubber mesh. Both standalone and Taku models use elliptic
 friction cones and `impratio=10` to reduce slow numerical slip. Contact values need hardware calibration before
 interpreting loads quantitatively.
 
+Each MuJoCo gripper actuator drives a fixed tendon of length
+`(q_rear - q_front) / 2`. This splits force equally between the opposing
+slides while preserving the per-finger command scale. The joint equality
+synchronizes motion. The USD model still uses a rear-slide drive.
+
 The fixed transmission ratio is **38.5 rad/m per finger**. In the
 [DVT1 CAD assembly](https://cad.onshape.com/documents/df86b8d3535d142c34ab6392/m/3bd3580928d4962e136e5228/e/5937cb55c4718db77c34d29a),
 the crank radius is 25.5 mm, rod length is 30.5 mm, and the slider axis is

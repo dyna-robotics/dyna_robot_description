@@ -248,6 +248,7 @@ def run(case, dt, output, render=False):
                 depth,
                 fn,
                 count,
+                abs(data.qpos[front] + data.qpos[rear]),
                 int(sum(w.number for w in data.warning)),
             ]
         )
@@ -282,6 +283,7 @@ def run(case, dt, output, render=False):
         "penetration",
         "normal_force",
         "contacts",
+        "finger_sync_error_m",
         "warnings",
     ]
     a = np.array(rows)
@@ -319,6 +321,8 @@ def run(case, dt, output, render=False):
         max_penetration_mm=float(a[:, 17].max() * 1000),
         max_normal_force_n=float(a[:, 18].max()),
         max_speed_m_s=float(np.linalg.norm(a[:, 8:11], axis=1).max()),
+        peak_sync_error_mm=float(a[:, -2].max() * 1000),
+        hold_sync_error_mm=float(hold[:, -2].max() * 1000),
         warnings=int(a[:, -1].max()),
         hold_lift_m=float(np.median(hold[:, 3]) - center[2]),
         hold_z_range_mm=float(np.ptp(hold[:, 3]) * 1000),

@@ -25,7 +25,7 @@ def instance(element: ET.Element, side: str) -> ET.Element:
     """Prefix instance names and joint references, keeping shared assets intact."""
     result = copy.deepcopy(element)
     for descendant in result.iter():
-        for attribute in ("name", "joint", "joint1", "joint2"):
+        for attribute in ("name", "joint", "joint1", "joint2", "tendon"):
             if attribute in descendant.attrib:
                 descendant.set(attribute, f"{side}_{descendant.attrib[attribute]}")
     return result
@@ -67,6 +67,13 @@ def generate(repository: Path) -> dict[str, str]:
         result[f"{side}_actuator.xml"] = fragment(
             [instance(element, side) for element in actuator]
         )
+    result["tendons.xml"] = fragment(
+        [
+            instance(element, side)
+            for side in ("left", "right")
+            for element in model.findall("tendon/fixed")
+        ]
+    )
     result["equalities.xml"] = fragment(
         [instance(element, side) for side in ("left", "right") for element in equality]
     )

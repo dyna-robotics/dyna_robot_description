@@ -757,6 +757,9 @@
       <geom name="agv_base_lidar_collision" class="collision" type="mesh" mesh="agv_base_lidar_collision"/>
     </body>
   </worldbody>
+  <tendon>
+    <include file="gripper/tendons.xml"/>
+  </tendon>
   <actuator>
     <position class="swerve_steer_joint" name="agv_right_front_steering_joint" joint="agv_right_front_steering_joint"/>
     <position class="swerve_steer_joint" name="agv_right_back_steering_joint" joint="agv_right_back_steering_joint"/>

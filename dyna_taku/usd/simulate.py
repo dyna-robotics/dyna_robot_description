@@ -82,11 +82,14 @@ indices = ns.solver.mjc_actuator_to_newton_idx.numpy()
 qi = ns.solver.mjc_actuator_to_newton_target_q_idx.numpy()
 tq = ns.control.joint_target_q.numpy()
 tv = ns.control.joint_target_qd.numpy()
+# USD still drives the rear slide, while MJCF uses a split tendon.
+targets = [
+    model.actuator(j).name.replace("_gripper_joint", "_gripper_rear_joint")
+    for j in range(model.nu)
+]
 for i in range(native.nu):
     joint = native.joint(native.actuator_trnid[i, 0]).name
-    j = next(
-        j for j in range(model.nu) if joint.endswith(model.joint(model.actuator_trnid[j, 0]).name)
-    )
+    j = next(j for j, target in enumerate(targets) if joint.endswith(target))
     if indices[i] >= 0:
         tq[qi[i]] = data.ctrl[j]
     elif indices[i] <= -2:

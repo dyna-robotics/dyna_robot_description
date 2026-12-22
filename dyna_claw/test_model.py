@@ -63,6 +63,25 @@ class GripperModelTest(unittest.TestCase):
                 contents = (REPOSITORY / "dyna_claw" / filename).read_bytes()
                 self.assertEqual(hashlib.sha256(contents).hexdigest(), expected)
 
+    def test_drive_splits_force_between_opposing_slides(self) -> None:
+        for filename, prefixes in (
+            ("dyna_claw/models/dynaclaw.xml", ("",)),
+            ("dyna_taku/taku.xml", ("left_", "right_")),
+        ):
+            model = MjModel.from_xml_path(str(REPOSITORY / filename))
+            for prefix in prefixes:
+                with self.subTest(model=filename, gripper=prefix):
+                    data = MjData(model)
+                    drive = model.actuator(f"{prefix}gripper_joint").id
+                    data.ctrl[drive] = 0.005
+                    mj_forward(model, data)
+                    force = data.actuator_force[drive]
+                    self.assertGreater(force, 0)
+                    for finger, sign in (("front", -1), ("rear", 1)):
+                        joint = model.joint(f"{prefix}gripper_{finger}_joint")
+                        actual = data.qfrc_actuator[joint.dofadr[0]]
+                        self.assertAlmostEqual(actual, sign * force / 2)
+
     def test_zero_is_nail_tangency_for_each_gripper(self) -> None:
         for filename, prefixes in (
             ("dyna_claw/models/dynaclaw.xml", ("",)),
